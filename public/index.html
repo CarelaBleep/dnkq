@@ -5,13 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>dnkq</title>
 
-  <!-- Fonts (falls back to system fonts when offline)  TESTINGG-->
+  <!-- Fonts with system fallbacks. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Rubik+Bubbles&family=Special+Gothic+Expanded+One&display=swap" rel="stylesheet">
 
-  <!-- Connects the design file -->
   <link rel="stylesheet" href="style.css">
   <style>
     .auth-copy { max-width: 560px; text-align: center; }
@@ -45,8 +44,7 @@
   </style>
 </head>
 <body>
-
-  <!-- ================= LOGIN / REGISTER ================= -->
+  <!-- Authentication -->
   <section id="auth">
     <div class="auth-art" aria-hidden="true">
       <div class="court-lines"></div>
@@ -65,7 +63,6 @@
         <button class="tab" data-action="authTab" data-tab="register" role="tab">Register</button>
       </div>
 
-      <!-- Login form -->
       <form id="loginForm" data-form="login" autocomplete="off">
         <label>Username
           <input name="username" type="text" required>
@@ -77,19 +74,18 @@
         <button class="btn btn-primary btn-block" type="submit">Log in</button>
       </form>
 
-      <!-- Register form (hidden until the tab is clicked) -->
       <form id="registerForm" data-form="register" class="hidden" autocomplete="off">
         <label>Full name
           <input name="name" type="text" required>
         </label>
         <label>Contact number
-          <input name="contact" type="tel" placeholder="09XXXXXXXXX" required>
+          <input name="contact" type="tel" placeholder="09123456789" minlength="11" maxlength="11" pattern="09[0-9]{9}" inputmode="numeric" required>
         </label>
         <label>Username
           <input name="username" type="text" required>
         </label>
         <label>Password
-          <input name="password" type="password" minlength="4" required>
+          <input name="password" type="password" minlength="8" pattern="(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,}" title="At least 8 characters, including 1 uppercase letter, 1 number, and 1 special character" required>
         </label>
         <p class="form-error" id="registerError"></p>
         <button class="btn btn-primary btn-block" type="submit">Create account</button>
@@ -97,10 +93,9 @@
     </div>
   </section>
 
-  <!-- ================= MAIN APP ================= -->
+  <!-- Application -->
   <div id="app" class="hidden">
 
-    <!-- Left menu -->
     <aside id="sidebar">
       <div class="brand">
         <span class="ball"></span>
@@ -114,12 +109,14 @@
     <div id="overlay" data-action="closeSidebar"></div>
 
     <div class="main">
-      <!-- Top bar: page title on the left, search + user on the upper right -->
       <header class="topbar">
         <button id="menuToggle" class="icon-btn" data-action="openSidebar" aria-label="Open menu">☰</button>
         <h1 id="pageTitle">Dashboard</h1>
 
         <div class="topbar-right">
+          <button class="theme-toggle" type="button" data-action="toggleTheme" aria-label="Switch to light mode" title="Switch to light mode">
+            <span class="theme-icon" aria-hidden="true">☀️</span>
+          </button>
           <div class="search-wrap">
             <input id="search" type="search" placeholder="Search the system…" autocomplete="off" aria-label="Search the system">
             <div id="searchResults" class="search-results hidden"></div>
@@ -135,7 +132,6 @@
   <div id="modalRoot"></div>
   <div id="toastRoot" aria-live="polite"></div>
 
-  <!-- Connects the logic file -->
   <script>
     (() => {
       document.querySelectorAll('[data-letter-text]').forEach((textElement) => {
