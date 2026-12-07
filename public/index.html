@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>dnkq</title>
 
-  <!-- Fonts with system fallbacks. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
@@ -44,7 +43,13 @@
   </style>
 </head>
 <body>
-  <!-- Authentication -->
+  <div id="onload" class="onload" aria-hidden="true">
+    <div class="loader-content">
+      <div class="loader-ball"></div>
+      <div class="loader-text">Loading dnkq...</div>
+    </div>
+  </div>
+
   <section id="auth">
     <div class="auth-art" aria-hidden="true">
       <div class="court-lines"></div>
@@ -68,7 +73,10 @@
           <input name="username" type="text" required>
         </label>
         <label>Password
-          <input name="password" type="password" required>
+          <div class="password-wrap">
+            <input name="password" type="password" required>
+            <button type="button" class="password-toggle" data-action="togglePassword" aria-label="Show password" title="Show password">👁</button>
+          </div>
         </label>
         <p class="form-error" id="loginError"></p>
         <button class="btn btn-primary btn-block" type="submit">Log in</button>
@@ -85,7 +93,10 @@
           <input name="username" type="text" required>
         </label>
         <label>Password
-          <input name="password" type="password" minlength="8" pattern="(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,}" title="At least 8 characters, including 1 uppercase letter, 1 number, and 1 special character" required>
+          <div class="password-wrap">
+            <input name="password" type="password" minlength="8" pattern="(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,}" title="At least 8 characters, including 1 uppercase letter, 1 number, and 1 special character" required>
+            <button type="button" class="password-toggle" data-action="togglePassword" aria-label="Show password" title="Show password">👁</button>
+          </div>
         </label>
         <p class="form-error" id="registerError"></p>
         <button class="btn btn-primary btn-block" type="submit">Create account</button>
@@ -93,7 +104,6 @@
     </div>
   </section>
 
-  <!-- Application -->
   <div id="app" class="hidden">
 
     <aside id="sidebar">
@@ -149,6 +159,23 @@
           textElement.appendChild(letter);
         });
       });
+    })();
+
+    (() => {
+      const onload = document.getElementById('onload');
+      if (!onload) return;
+
+      const totalDuration = 3000;
+
+      setTimeout(() => {
+        onload.classList.add('hidden');
+        setTimeout(() => onload.remove(), 500);
+      }, totalDuration);
+
+      onload.addEventListener('click', () => {
+        onload.classList.add('hidden');
+        setTimeout(() => onload.remove(), 500);
+      }, { once: true });
     })();
   </script>
   <script src="script.js"></script>
